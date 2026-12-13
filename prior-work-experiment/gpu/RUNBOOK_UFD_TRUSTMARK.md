@@ -39,7 +39,7 @@ Get the script onto the pod (choose ONE):
 ```bash
 cd /workspace
 python3 -m pip install --upgrade pip
-python3 -m pip install "pyarrow>=14" "Pillow>=10" "open_clip_torch>=2.24" "trustmark==0.7.0"
+python3 -m pip install "pyarrow==16.1.0"  # newer pyarrow needs NumPy>=2; pod image has 1.26 "Pillow>=10" "open_clip_torch>=2.24" "trustmark==0.7.0"
 python3 -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 python3 run_ufd_trustmark_validation.py --self-test
 ```
@@ -66,7 +66,7 @@ the same command resumes from cached downloads/manifest/raw scores.
 
 Optional smaller pilot first (10 min, sanity only — do not report as result):
 ```bash
-python3 run_ufd_trustmark_validation.py --n-real 200 --n-ai-per-gen 40 \
+python3 run_ufd_trustmark_validation.py --n-real 1000 --n-ai-per-gen 200 \
   --out /workspace/prior-work-results/ufd-trustmark-pilot
 ```
 
