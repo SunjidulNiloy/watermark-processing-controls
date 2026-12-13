@@ -92,7 +92,7 @@ Licence: dataset card states no clear licence; COCO terms apply to reals.
 Research use only; do NOT redistribute images.  Preserve scores/manifest/
 hashes only.
 
-BUDGET: A40 pod, target <90 min wall, downloads capped (<=4 shards x 520 MB
+BUDGET: A40 pod, target <90 min wall, downloads capped (<=4 shards x 720 MB
 + CLIP ~0.89 GB if not cached + fc probe 4 KB).  Batched CLIP + batched
 TrustMark decoder; PIL attack generation is the main CPU cost.
 Rows default: (2400*2 + 1600*2) arm-images x 13 views = 104,000.
@@ -140,7 +140,7 @@ SPLIT_FRACTIONS = [("fit", 0.25), ("tune", 0.15),
 
 DEFACTIFY_REPO = "wx0111/Defactify_Image_Dataset"
 DEFACTIFY_REV = "f76c64e418c55491275679b92693760b66a1c265"
-SHARD_CAP_BYTES = 520_000_000
+SHARD_CAP_BYTES = 720_000_000
 UFD_COMMIT = "030495aea3300a8b54c0ec37ec7fe1dd7e63c619"
 UFD_FC_URL = ("https://raw.githubusercontent.com/WisconsinAIVision/"
               f"UniversalFakeDetect/{UFD_COMMIT}/pretrained_weights/fc_weights.pth")
@@ -1432,7 +1432,7 @@ def main():
     ap.add_argument("--out",
                     default="/workspace/prior-work-results/q1-run2")
     ap.add_argument("--n-shards", type=int, default=4,
-                    help="Defactify TEST shards to download (cap 520MB each)")
+                    help="Defactify TEST shards to download (cap 720MB each)")
     ap.add_argument("--n-real", type=int, default=2400)
     ap.add_argument("--n-ai-per-gen", type=int, default=320)
     ap.add_argument("--batch-size", type=int, default=64)
@@ -1453,7 +1453,7 @@ def main():
     write_preregistration(out_dir, args)
     n_rows = (args.n_real * len(ARMS_REAL)
               + args.n_ai_per_gen * 5 * len(ARMS_AI)) * len(VIEWS)
-    log(f"Runtime estimate: downloads <= {args.n_shards} shards x 520MB cap "
+    log(f"Runtime estimate: downloads <= {args.n_shards} shards x 720MB cap "
         f"+ CLIP ~0.89GB if uncached; {n_rows:,} scored rows batched on A40; "
         f"target <90 min total. STOP and report if a download exceeds its "
         f"cap or scoring ETA stays >75 min.")
