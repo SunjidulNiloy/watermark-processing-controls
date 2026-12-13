@@ -1,0 +1,86 @@
+nohup: ignoring input
+
+LICENCE / PROVENANCE NOTES (read before running):
+- Defactify/MS-COCOAI: dataset card states no clear licence; licence queries
+  directed to the authors. Real images are MS-COCO (own terms). Research use
+  only here; do NOT redistribute downloaded images.
+- UniversalFakeDetect: official repo (MIT); fc_weights.pth pinned by commit.
+- CLIP ViT-L/14 backbone: OpenAI weights via open_clip (~890 MB download).
+- TrustMark: MIT (Adobe/CAI); model files fetched by the package on first use.
+
+[12:54:42] Runtime estimate: downloads ~1.6 GB (Defactify val 0.68 GB + CLIP 0.89 GB + TrustMark models); scoring ~20-50 min on A40; total <2 h. STOP and report if downloads exceed caps or scoring ETA >90 min.
+[12:54:46] cached: validation-00000-of-00002.parquet (333,255,675 bytes) sha256=f759e276b9dbb6965a427ec54384f608bcef9336983d77b9d2c70affef35ab8c
+[12:54:48] cached: validation-00001-of-00002.parquet (344,988,959 bytes) sha256=429ee1ff44d0c9e913c624532c0014cafc55ea6a9cc48a8ac8d820ba435beae5
+[12:54:48] cached: fc_weights.pth (4,083 bytes) sha256=477100745713bcc957beb2b40859536859b6483fd6301b3b9293151b194c7847
+[12:54:49] shard 0: 4500 rows
+[12:54:49] shard 1: 4500 rows
+[12:54:49] split fit: real=436 ai=443
+[12:54:49] split tune: real=297 ai=286
+[12:54:49] split calibrate: real=315 ai=318
+[12:54:49] split test: real=452 ai=453
+[12:54:49] manifest written: 3000 sources -> /workspace/prior-work-results/ufd-trustmark/manifest.csv
+[12:54:57] decoded shard 0: 1464 images
+[12:55:06] decoded shard 1: 1536 images
+[12:55:06] raw scoring 18000 source/arm/view rows (est. 30-72 min on A40)
+[12:55:08] GPU: NVIDIA A40 torch=2.8.0+cu129
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/trustmark_Q.yaml
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/decoder_Q.ckpt
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/encoder_Q.ckpt
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/trustmark_rm_Q.yaml
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/trustmark_rm_Q.ckpt
+[12:57:39] trustmark encode 500/1500 (19s)
+[12:57:58] trustmark encode 1000/1500 (38s)
+[12:58:20] trustmark encode 1500/1500 (60s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Could not set the permissions on the file '/workspace/.cache/huggingface/hub/models--timm--vit_large_patch14_clip_224.openai/blobs/9ce2e8a8ebfff3793d7d375ad6d3c35cb9aebf3de7ace0fc7308accab7cd207e.94001129.incomplete'. Error: [Errno 1] Operation not permitted: '/workspace/.cache/huggingface/hub/models--timm--vit_large_patch14_clip_224.openai/blobs/9ce2e8a8ebfff3793d7d375ad6d3c35cb9aebf3de7ace0fc7308accab7cd207e.94001129.incomplete'.
+Continuing without setting permissions.
+/usr/local/lib/python3.12/dist-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+[12:58:40] UFD probe loaded: official fc_weights on CLIP ViT-L/14 features
+[12:59:22] scored 640/18000 rows (15.6 rows/s, eta 1112s)
+[13:00:05] scored 1280/18000 rows (15.3 rows/s, eta 1096s)
+[13:00:45] scored 1920/18000 rows (15.4 rows/s, eta 1042s)
+[13:01:25] scored 2560/18000 rows (15.6 rows/s, eta 993s)
+[13:02:09] scored 3200/18000 rows (15.4 rows/s, eta 963s)
+[13:02:54] scored 3840/18000 rows (15.2 rows/s, eta 934s)
+[13:03:35] scored 4480/18000 rows (15.2 rows/s, eta 888s)
+[13:04:20] scored 5120/18000 rows (15.1 rows/s, eta 854s)
+[13:05:13] scored 5760/18000 rows (14.7 rows/s, eta 833s)
+[13:05:56] scored 6400/18000 rows (14.7 rows/s, eta 789s)
+[13:06:38] scored 7040/18000 rows (14.7 rows/s, eta 743s)
+[13:07:23] scored 7680/18000 rows (14.7 rows/s, eta 702s)
+[13:08:04] scored 8320/18000 rows (14.8 rows/s, eta 656s)
+[13:08:48] scored 8960/18000 rows (14.7 rows/s, eta 613s)
+[13:09:35] scored 9600/18000 rows (14.7 rows/s, eta 572s)
+[13:10:18] scored 10240/18000 rows (14.7 rows/s, eta 528s)
+[13:11:02] scored 10880/18000 rows (14.7 rows/s, eta 485s)
+[13:11:44] scored 11520/18000 rows (14.7 rows/s, eta 441s)
+[13:12:28] scored 12160/18000 rows (14.7 rows/s, eta 397s)
+[13:13:10] scored 12800/18000 rows (14.7 rows/s, eta 353s)
+[13:13:55] scored 13440/18000 rows (14.7 rows/s, eta 310s)
+[13:14:39] scored 14080/18000 rows (14.7 rows/s, eta 267s)
+[13:15:25] scored 14720/18000 rows (14.7 rows/s, eta 224s)
+[13:16:09] scored 15360/18000 rows (14.7 rows/s, eta 180s)
+[13:16:52] scored 16000/18000 rows (14.7 rows/s, eta 136s)
+[13:17:38] scored 16640/18000 rows (14.6 rows/s, eta 93s)
+[13:18:23] scored 17280/18000 rows (14.6 rows/s, eta 49s)
+[13:19:09] scored 17920/18000 rows (14.6 rows/s, eta 5s)
+[13:19:15] scored 18000/18000 rows (14.6 rows/s, eta 0s)
+[13:19:15] raw scores complete -> /workspace/prior-work-results/ufd-trustmark/scores_raw.csv
+[13:19:15] rows fit=5288 tune=3476 cal=3804 test=5432
+[13:19:19] tuned gate v2: delta=0.0 gamma=0.5 tune TPR@5%=0.1503
+[13:19:19] tuned confidence B=16.0 (tune TPR@5%=1.0000); rescue B=16.0 (tune TPR@5%=0.3357)
+[13:19:19] calibrate ufd_only: thr@5%=5.1899 thr@1%=6.9718 (n=315)
+[13:19:19] calibrate static_fusion: thr@5%=0.7259 thr@1%=1.1422 (n=315)
+[13:19:19] calibrate tuned_confidence_union: thr@5%=5.1899 thr@1%=6.9718 (n=315)
+[13:19:19] calibrate complete_message_union: thr@5%=0.9945 thr@1%=0.9991 (n=315)
+[13:19:19] calibrate gate_v2: thr@5%=5.1899 thr@1%=6.9718 (n=315)
+[13:19:19] calibrate rescue: thr@5%=14.1841 thr@1%=15.9660 (n=315)
+[13:19:19] test ufd_only: marked AUC=0.3818 unmarked AUC=0.3699 marked recall@cal5%=0.0199 photo FPR@cal5%=0.0420
+[13:19:19] test static_fusion: marked AUC=1.0000 unmarked AUC=0.3808 marked recall@cal5%=1.0000 photo FPR@cal5%=0.0398
+[13:19:19] test tuned_confidence_union: marked AUC=0.9994 unmarked AUC=0.3717 marked recall@cal5%=0.9978 photo FPR@cal5%=0.0442
+[13:19:19] test complete_message_union: marked AUC=1.0000 unmarked AUC=0.3699 marked recall@cal5%=1.0000 photo FPR@cal5%=0.0420
+[13:19:19] test gate_v2: marked AUC=0.9455 unmarked AUC=0.3708 marked recall@cal5%=0.1258 photo FPR@cal5%=0.0420
+[13:19:19] test rescue: marked AUC=0.7809 unmarked AUC=0.3720 marked recall@cal5%=0.3620 photo FPR@cal5%=0.0420
+[13:19:24] summary written -> /workspace/prior-work-results/ufd-trustmark/SUMMARY.md
+[13:19:27] ALL DONE in 24.7 min. Export /workspace/prior-work-results/ufd-trustmark before stopping the pod.

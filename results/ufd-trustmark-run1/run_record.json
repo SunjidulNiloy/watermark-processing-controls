@@ -1,0 +1,28 @@
+{
+  "seed": 20261213,
+  "payload": "Q1WM2026",
+  "views": [
+    "identity",
+    "jpeg50",
+    "crop80",
+    "lowres32"
+  ],
+  "defactify_revision": "f76c64e418c55491275679b92693760b66a1c265",
+  "ufd_commit": "030495aea3300a8b54c0ec37ec7fe1dd7e63c619",
+  "cohort": {
+    "n_real": 1500,
+    "n_ai_per_gen": 300,
+    "sources": 3000
+  },
+  "native_sizes_sample": {
+    "defactify-val-s0-r1": "512x326",
+    "defactify-val-s0-r2": "768x768",
+    "defactify-val-s0-r5": "1024x1024",
+    "defactify-val-s0-r6": "1024x1024",
+    "defactify-val-s0-r11": "480x640"
+  },
+  "runtime_seconds": 1481.2308955192566,
+  "note": "Fresh rebuild; original data deleted. Gate v2 replaces missing psi-gamma closed form.",
+  "torch": "2.8.0+cu129",
+  "gpu": "NVIDIA A40"
+}
