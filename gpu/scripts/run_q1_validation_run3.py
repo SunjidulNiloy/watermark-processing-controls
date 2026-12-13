@@ -243,7 +243,7 @@ def read_csv(path):
 # --------------------------------------------------------------------------
 
 def fetch_bfree(out_dir):
-    repo = out_dir / "third_party" / "B-Free"
+    repo = pathlib.Path("/tmp/B-Free")  # /workspace volume forbids git chmod
     if not (repo / "code" / "main_bfree.py").is_file():
         repo.parent.mkdir(parents=True, exist_ok=True)
         log(f"cloning B-Free @ {BFREE_COMMIT}")
@@ -251,7 +251,7 @@ def fetch_bfree(out_dir):
                        check=True)
         subprocess.run(["git", "-C", str(repo), "checkout", "--quiet",
                         BFREE_COMMIT], check=True)
-    weights_zip = out_dir / "third_party" / "BFREE_dino2reg4.zip"
+    weights_zip = pathlib.Path("/tmp/BFREE_dino2reg4.zip")
     run2.download(BFREE_WEIGHTS_URL, weights_zip, BFREE_WEIGHTS_CAP)
     md5 = md5_file(weights_zip)
     if md5 != BFREE_WEIGHTS_MD5:
