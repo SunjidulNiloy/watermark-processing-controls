@@ -1,4 +1,4 @@
-# Tables (all values traceable to results/q1-run2/results.json, EVALUATION.md, SUMMARY.md; run1/CIFAKE labelled)
+# Tables (Tables 1–7 traceable to results/q1-run2/results.json, EVALUATION.md, SUMMARY.md; run1/CIFAKE labelled. Tables 8–9 traceable to results/q1-run3/results.json + SUMMARY.md, secondary analysis on run2 sources)
 
 ## Table 1 — Primary endpoint (test; mean jpeg30/resize25/crop50/blur2/noise15/rotate10; cal5% thresholds)
 
@@ -88,3 +88,29 @@ Arms: real, real_attacker_marked (wrong payload), ai_unmarked, ai_marked. Views:
 | Guillaro analogue: unmatched / matched format (JPEG test) | 0.790 / 0.848 | 0.274 / 0.473 |
 | Wu interference analogue: unmarked → marked | 0.702 → 0.702 | 0.096 → 0.092 |
 | DWT-DCT recovery | JPEG50 0.986; JPEG19 0.494; rotate10 0.024; crop80 0.000; lowres32 0.018 | — |
+
+## Table 8 — Secondary B-Free official inference (run3; same test sources, NOT fresh lockbox; cal5% thresholds)
+
+| View | Method | Marked AUC | Marked rate@cal5 | Unmarked AUC | Photo FPR | Attacker FPR |
+|---|---|---:|---:|---:|---:|---:|
+| identity | bfree_only | 0.8071 | 0.3887 | 0.8018 | 0.0480 | 0.0431 |
+| identity | bfree_rescue | 1.0000 | 1.0000 | 0.7968 | 0.0443 | 1.0000 |
+| jpeg30 | bfree_only | 0.6915 | 0.2491 | 0.7115 | 0.0640 | 0.0579 |
+| jpeg30 | bfree_rescue | 0.9977 | 1.0000 | 0.7083 | 0.0653 | 0.9951 |
+| crop50 | bfree_only | 0.8150 | 0.4453 | 0.8057 | 0.0591 | 0.0702 |
+| crop50 | bfree_rescue | 0.8238 | 0.4717 | 0.8053 | 0.0616 | 0.0800 |
+
+B-Free: official code pinned c6a9f898, weights MD5-verified, batched inference hard-checked vs single-image. Platt fit-split, rescue B tune-split (8/4/4), thresholds calibrate-only. 24,000 scored rows.
+
+## Table 9 — Secondary attacks (run3; WAVES-style subset, NOT full WAVES; diffusion cut, not run)
+
+| Attack | Arm | n | mean a_soft | exact | PSNR dB |
+|---|---|---:|---:|---:|---:|
+| regen_vae | ai_marked | 952 | 0.7055 | 0.1313 | 29.65 |
+| regen_vae | ai_unmarked | 952 | 0.5019 | 0.0000 | 29.67 |
+| regen_vae | real | 1426 | 0.5015 | 0.0000 | 28.71 |
+| regen_vae | real_attacker_marked | 1426 | 0.5740 | 0.0000 | 28.73 |
+| pgd_eps8 | ai_marked | 300 | 0.0651 | 0.0000 | 33.73 |
+| pgd_eps8 | real | 300 | 0.0451 | 0.0000 | 33.78 |
+
+regen_vae means pool calibrate+test; a_soft AUC marked vs real (test only) 0.9598. PGD: Linf eps 8/255, 20 steps, white-box vs soft agreement, seeded test subset; a_soft AUC 0.6848. Tarball q1-run3-results.tgz sha256 dd8d23e4d572fe58009895f1bddd5de0ffe620de0d270695c0360ec17739dfcb (verified locally).

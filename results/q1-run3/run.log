@@ -1,0 +1,78 @@
+nohup: ignoring input
+
+LICENCE / PROVENANCE NOTES (read before running):
+- B-Free code/weights: GRIP-UNINA, informational/nonprofit only; do not
+  redistribute weights. Official repo pinned by commit; weights MD5-checked.
+- sd-vae-ft-mse / stable-diffusion-v1-5: Stability AI / RunwayML model
+  licences (CreativeML Open RAIL-M); research use, no redistribution here.
+- Defactify/MS-COCOAI: as run2 (no clear dataset licence; research only,
+  do NOT redistribute images). TrustMark/UFD/CLIP: as run2.
+- Run3 = secondary analysis on run2 test sources; primary endpoint unchanged.
+
+[18:10:46] GPU: NVIDIA A40 torch=2.8.0+cu129
+[18:10:52] decoded shard 0: 1016 images
+[18:10:58] decoded shard 1: 999 images
+[18:11:03] decoded shard 2: 985 images
+[18:11:08] decoded shard 3: 1000 images
+[18:11:08] run3 cohort: 4000 sources, 4000 images
+[18:11:08] cloning B-Free @ c6a9f898782fb466b29af01f21960b67415afb0e
+[18:11:09] downloading https://www.grip.unina.it/download/prog/B-Free/weights/BFREE_dino2reg4.zip -> /tmp/BFREE_dino2reg4.zip (cap 1,500,000,000 bytes)
+[18:11:38] done: BFREE_dino2reg4.zip 321,653,488 bytes sha256=8230fd3f0f3a64a6403acb692ce1663718ed16f36a5a4de4a68c0d273781769f
+[18:11:41] B-Free official code + weights ready (MD5 verified)
+normalize RESNET
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/trustmark_Q.yaml
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/decoder_Q.ckpt
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/encoder_Q.ckpt
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/trustmark_rm_Q.yaml
+Fetching model file (once only): /usr/local/lib/python3.12/dist-packages/trustmark/models/trustmark_rm_Q.ckpt
+[18:25:49] bfree: scoring 24000 arm/view images (batched adaptation of official batch-1 code; same model/transform)
+[18:25:52] bfree: batched==single validated on first image
+[18:28:48] bfree 1600/24000 (8.9/s, eta 2507s)
+[18:31:48] bfree 3200/24000 (8.9/s, eta 2339s)
+[18:34:49] bfree 4800/24000 (8.9/s, eta 2163s)
+[18:37:51] bfree 6400/24000 (8.9/s, eta 1987s)
+[18:40:54] bfree 8000/24000 (8.8/s, eta 1810s)
+[18:43:55] bfree 9600/24000 (8.8/s, eta 1629s)
+[18:46:58] bfree 11200/24000 (8.8/s, eta 1450s)
+[18:50:01] bfree 12800/24000 (8.8/s, eta 1271s)
+[18:53:02] bfree 14400/24000 (8.8/s, eta 1089s)
+[18:56:02] bfree 16000/24000 (8.8/s, eta 907s)
+[18:59:04] bfree 17600/24000 (8.8/s, eta 726s)
+[19:02:04] bfree 19200/24000 (8.8/s, eta 544s)
+[19:05:05] bfree 20800/24000 (8.8/s, eta 363s)
+[19:08:06] bfree 22400/24000 (8.8/s, eta 181s)
+[19:11:07] bfree 24000/24000 (8.8/s, eta 0s)
+[19:11:08] wrote /workspace/prior-work-results/q1-run3/bfree_scores.csv (24000 rows)
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Could not set the permissions on the file '/workspace/.cache/huggingface/hub/models--stabilityai--sd-vae-ft-mse/blobs/0db26717579be63eb0ddbf15b43faa43700dfe5a.ee72362c.incomplete'. Error: [Errno 1] Operation not permitted: '/workspace/.cache/huggingface/hub/models--stabilityai--sd-vae-ft-mse/blobs/0db26717579be63eb0ddbf15b43faa43700dfe5a.ee72362c.incomplete'.
+Continuing without setting permissions.
+Could not set the permissions on the file '/workspace/.cache/huggingface/hub/models--stabilityai--sd-vae-ft-mse/blobs/a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815.9beca8e1.incomplete'. Error: [Errno 1] Operation not permitted: '/workspace/.cache/huggingface/hub/models--stabilityai--sd-vae-ft-mse/blobs/a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815.9beca8e1.incomplete'.
+Continuing without setting permissions.
+Traceback (most recent call last):
+  File "/workspace/run_q1_validation_run3.py", line 757, in <module>
+    main()
+  File "/workspace/run_q1_validation_run3.py", line 743, in main
+    stage_regen_vae(manifest, images, out_dir, run2_dir, device)
+  File "/workspace/run_q1_validation_run3.py", line 350, in stage_regen_vae
+    tm, ufd = load_trustmark(), load_ufd(run2_dir, device)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/run_q1_validation_run3.py", line 186, in load_ufd
+    model, _, preprocess = open_clip.create_model_and_transforms(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/open_clip/factory.py", line 1357, in create_model_and_transforms
+    model = create_model(
+            ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/open_clip/factory.py", line 657, in create_model
+    load_checkpoint(
+  File "/usr/local/lib/python3.12/dist-packages/open_clip/factory.py", line 268, in load_checkpoint
+    state_dict = load_state_dict(checkpoint_path, device=device, weights_only=weights_only)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/open_clip/factory.py", line 242, in load_state_dict
+    checkpoint = load_file(checkpoint_path, device=device)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/safetensors/torch.py", line 359, in load_file
+    with safe_open(filename, framework="pt", device=device, backend=backend) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+safetensors._safetensors_rust.SafetensorError: Error while deserializing header: header too small

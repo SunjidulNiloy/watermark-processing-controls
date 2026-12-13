@@ -1,0 +1,216 @@
+{
+ "secondary_analysis": true,
+ "primary_endpoint_unchanged": true,
+ "exact_prior_work_status": {
+  "bfree_guillaro": "official model inference (this run)",
+  "deepfakebuster": "blocked: no official code/weights",
+  "wu_advmark": "blocked: reference-only code, retraining",
+  "wu_conditional": "blocked: no code, paywalled",
+  "imagedetectbench": "blocked: repo/data incomplete",
+  "tree_ring": "cut: generation+inversion cost/old pins",
+  "stable_signature": "cut: generation needs SD decoder; extractor-only FP low value",
+  "fatformer_aide_npr": "cut: B-Free is stronger/modern; budget",
+  "waves_full": "not claimed; WAVES-style regen/PGD subset"
+ },
+ "bfree": {
+  "identity": {
+   "platt": {
+    "a": 0.5397359349651647,
+    "b": 1.1875148483657332
+   },
+   "rescue_B_tuned": 8,
+   "bfree_only": {
+    "marked": {
+     "auc": 0.8070708244260619,
+     "tpr_at_fpr05": 0.3905660377358491,
+     "tpr_at_fpr01": 0.17358490566037735,
+     "rate_at_cal5": 0.3886792452830189,
+     "thr_cal5": -0.523334,
+     "rate_at_cal1": 0.18679245283018867,
+     "thr_cal1": 1.958949
+    },
+    "unmarked": {
+     "auc": 0.8018263779161632,
+     "tpr_at_fpr05": 0.439622641509434,
+     "tpr_at_fpr01": 0.22075471698113208,
+     "rate_at_cal5": 0.4339622641509434,
+     "thr_cal5": -0.523334,
+     "rate_at_cal1": 0.22641509433962265,
+     "thr_cal1": 1.958949
+    },
+    "attacker_rate_at_cal5": 0.04310344827586207,
+    "photo_rate_at_cal5": 0.0480295566502463
+   },
+   "bfree_rescue": {
+    "marked": {
+     "auc": 1.0,
+     "tpr_at_fpr05": 1.0,
+     "tpr_at_fpr01": 1.0,
+     "rate_at_cal5": 1.0,
+     "thr_cal5": 0.7299751928393734,
+     "rate_at_cal1": 1.0,
+     "thr_cal1": 0.9024118380775197
+    },
+    "unmarked": {
+     "auc": 0.7968352077330607,
+     "tpr_at_fpr05": 0.42641509433962266,
+     "tpr_at_fpr01": 0.2,
+     "rate_at_cal5": 0.4037735849056604,
+     "thr_cal5": 0.7299751928393734,
+     "rate_at_cal1": 0.20943396226415095,
+     "thr_cal1": 0.9024118380775197
+    },
+    "attacker_rate_at_cal5": 1.0,
+    "photo_rate_at_cal5": 0.04433497536945813
+   }
+  },
+  "jpeg30": {
+   "platt": {
+    "a": 0.4292871545419359,
+    "b": 0.49849915224476227
+   },
+   "rescue_B_tuned": 4,
+   "bfree_only": {
+    "marked": {
+     "auc": 0.6915164048703412,
+     "tpr_at_fpr05": 0.22452830188679246,
+     "tpr_at_fpr01": 0.06792452830188679,
+     "rate_at_cal5": 0.2490566037735849,
+     "thr_cal5": 0.247601,
+     "rate_at_cal1": 0.07169811320754717,
+     "thr_cal1": 2.740409
+    },
+    "unmarked": {
+     "auc": 0.7115345292313412,
+     "tpr_at_fpr05": 0.2528301886792453,
+     "tpr_at_fpr01": 0.09433962264150944,
+     "rate_at_cal5": 0.27358490566037735,
+     "thr_cal5": 0.247601,
+     "rate_at_cal1": 0.09622641509433963,
+     "thr_cal1": 2.740409
+    },
+    "attacker_rate_at_cal5": 0.05788177339901478,
+    "photo_rate_at_cal5": 0.06403940886699508
+   },
+   "bfree_rescue": {
+    "marked": {
+     "auc": 0.9976740403383214,
+     "tpr_at_fpr05": 1.0,
+     "tpr_at_fpr01": 0.939622641509434,
+     "rate_at_cal5": 1.0,
+     "thr_cal5": 0.6618488230876826,
+     "rate_at_cal1": 0.9811320754716981,
+     "thr_cal1": 0.8340656450356395
+    },
+    "unmarked": {
+     "auc": 0.7083395296960684,
+     "tpr_at_fpr05": 0.24339622641509434,
+     "tpr_at_fpr01": 0.07547169811320754,
+     "rate_at_cal5": 0.27169811320754716,
+     "thr_cal5": 0.6618488230876826,
+     "rate_at_cal1": 0.11320754716981132,
+     "thr_cal1": 0.8340656450356395
+    },
+    "attacker_rate_at_cal5": 0.9950738916256158,
+    "photo_rate_at_cal5": 0.06527093596059114
+   }
+  },
+  "crop50": {
+   "platt": {
+    "a": 0.4683878233818815,
+    "b": 0.6140811922216106
+   },
+   "rescue_B_tuned": 4,
+   "bfree_only": {
+    "marked": {
+     "auc": 0.8149944232735384,
+     "tpr_at_fpr05": 0.4339622641509434,
+     "tpr_at_fpr01": 0.15849056603773584,
+     "rate_at_cal5": 0.44528301886792454,
+     "thr_cal5": 0.138142,
+     "rate_at_cal1": 0.14339622641509434,
+     "thr_cal1": 3.187275
+    },
+    "unmarked": {
+     "auc": 0.805744028255414,
+     "tpr_at_fpr05": 0.47358490566037736,
+     "tpr_at_fpr01": 0.2641509433962264,
+     "rate_at_cal5": 0.49245283018867925,
+     "thr_cal5": 0.138142,
+     "rate_at_cal1": 0.2528301886792453,
+     "thr_cal1": 3.187275
+    },
+    "attacker_rate_at_cal5": 0.07019704433497537,
+    "photo_rate_at_cal5": 0.059113300492610835
+   },
+   "bfree_rescue": {
+    "marked": {
+     "auc": 0.8238056510828143,
+     "tpr_at_fpr05": 0.4320754716981132,
+     "tpr_at_fpr01": 0.16792452830188678,
+     "rate_at_cal5": 0.4716981132075472,
+     "thr_cal5": 0.6490338555198258,
+     "rate_at_cal1": 0.19245283018867926,
+     "thr_cal1": 0.8776132709960929
+    },
+    "unmarked": {
+     "auc": 0.8053280974068222,
+     "tpr_at_fpr05": 0.4641509433962264,
+     "tpr_at_fpr01": 0.24339622641509434,
+     "rate_at_cal5": 0.5,
+     "thr_cal5": 0.6490338555198258,
+     "rate_at_cal1": 0.2679245283018868,
+     "thr_cal1": 0.8776132709960929
+    },
+    "attacker_rate_at_cal5": 0.08004926108374384,
+    "photo_rate_at_cal5": 0.06157635467980296
+   }
+  }
+ },
+ "regen_vae": {
+  "regen_vae": {
+   "ai_marked": {
+    "n": 952,
+    "mean_a_soft": 0.705469612204026,
+    "exact_rate": 0.13130252100840337,
+    "mean_psnr_db": 29.65367857142857
+   },
+   "ai_unmarked": {
+    "n": 952,
+    "mean_a_soft": 0.5018898440656231,
+    "exact_rate": 0.0,
+    "mean_psnr_db": 29.673368697478992
+   },
+   "real": {
+    "n": 1426,
+    "mean_a_soft": 0.50147523217071,
+    "exact_rate": 0.0,
+    "mean_psnr_db": 28.707073632538567
+   },
+   "real_attacker_marked": {
+    "n": 1426,
+    "mean_a_soft": 0.5740487941554252,
+    "exact_rate": 0.0,
+    "mean_psnr_db": 28.727599579242636
+   },
+   "a_soft_auc_marked_vs_real": 0.9598405985686402
+  }
+ },
+ "pgd": {
+  "pgd_eps8": {
+   "ai_marked": {
+    "n": 300,
+    "mean_a_soft": 0.06513815025112345,
+    "exact_rate": 0.0,
+    "mean_psnr_db": 33.725143333333335
+   },
+   "real": {
+    "n": 300,
+    "mean_a_soft": 0.045129118791733876,
+    "exact_rate": 0.0,
+    "mean_psnr_db": 33.78215
+   },
+   "a_soft_auc_marked_vs_real": 0.6847777777777778
+  }
+ }
+}

@@ -1,0 +1,72 @@
+nohup: ignoring input
+
+LICENCE / PROVENANCE NOTES (read before running):
+- B-Free code/weights: GRIP-UNINA, informational/nonprofit only; do not
+  redistribute weights. Official repo pinned by commit; weights MD5-checked.
+- sd-vae-ft-mse / stable-diffusion-v1-5: Stability AI / RunwayML model
+  licences (CreativeML Open RAIL-M); research use, no redistribution here.
+- Defactify/MS-COCOAI: as run2 (no clear dataset licence; research only,
+  do NOT redistribute images). TrustMark/UFD/CLIP: as run2.
+- Run3 = secondary analysis on run2 test sources; primary endpoint unchanged.
+
+[20:11:12] GPU: NVIDIA A40 torch=2.8.0+cu129
+[20:11:18] decoded shard 0: 1016 images
+[20:11:23] decoded shard 1: 999 images
+[20:11:29] decoded shard 2: 985 images
+[20:11:34] decoded shard 3: 1000 images
+[20:11:34] run3 cohort: 4000 sources, 4000 images
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[20:13:26] regen_vae: 4756 arm images, VAE round-trip
+[20:13:28] regen_vae 32/4756 (2s)
+[20:14:01] regen_vae 672/4756 (35s)
+[20:14:32] regen_vae 1312/4756 (66s)
+[20:15:05] regen_vae 1952/4756 (99s)
+[20:15:41] regen_vae 2592/4756 (135s)
+[20:16:15] regen_vae 3232/4756 (169s)
+[20:16:52] regen_vae 3872/4756 (206s)
+[20:17:26] regen_vae 4512/4756 (240s)
+[20:17:40] wrote /workspace/prior-work-results/q1-run3/regen_vae_scores.csv (4756 rows)
+[20:18:47] pgd: 600 images, eps=0.0314, steps=20
+[20:18:49] pgd 16/600 (1s)
+[20:18:50] pgd 32/600 (2s)
+[20:18:51] pgd 48/600 (4s)
+[20:18:52] pgd 64/600 (5s)
+[20:18:53] pgd 80/600 (6s)
+[20:18:54] pgd 96/600 (7s)
+[20:18:55] pgd 112/600 (8s)
+[20:18:56] pgd 128/600 (9s)
+[20:18:58] pgd 144/600 (11s)
+[20:18:59] pgd 160/600 (12s)
+[20:19:00] pgd 176/600 (13s)
+[20:19:01] pgd 192/600 (14s)
+[20:19:02] pgd 208/600 (15s)
+[20:19:03] pgd 224/600 (16s)
+[20:19:05] pgd 240/600 (18s)
+[20:19:06] pgd 256/600 (19s)
+[20:19:07] pgd 272/600 (20s)
+[20:19:08] pgd 288/600 (21s)
+[20:19:09] pgd 304/600 (22s)
+[20:19:11] pgd 320/600 (23s)
+[20:19:12] pgd 336/600 (24s)
+[20:19:13] pgd 352/600 (26s)
+[20:19:14] pgd 368/600 (27s)
+[20:19:15] pgd 384/600 (28s)
+[20:19:17] pgd 400/600 (29s)
+[20:19:18] pgd 416/600 (31s)
+[20:19:19] pgd 432/600 (32s)
+[20:19:20] pgd 448/600 (33s)
+[20:19:21] pgd 464/600 (34s)
+[20:19:22] pgd 480/600 (35s)
+[20:19:24] pgd 496/600 (37s)
+[20:19:25] pgd 512/600 (38s)
+[20:19:26] pgd 528/600 (39s)
+[20:19:27] pgd 544/600 (40s)
+[20:19:29] pgd 560/600 (42s)
+[20:19:30] pgd 576/600 (43s)
+[20:19:31] pgd 592/600 (44s)
+[20:19:32] pgd 600/600 (45s)
+[20:19:33] wrote /workspace/prior-work-results/q1-run3/pgd_scores.csv (600 rows)
+[20:19:59] evaluation written -> /workspace/prior-work-results/q1-run3/SUMMARY.md, results.json
+[20:19:59] ALL DONE in 8.4 min. Export /workspace/prior-work-results/q1-run3 before stopping the pod.
