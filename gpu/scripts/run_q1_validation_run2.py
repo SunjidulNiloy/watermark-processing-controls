@@ -644,16 +644,17 @@ def soft_decode_batch(tm, pil_images, device):
     """Batched pre-BCH bit logits via tm.decoder.decoder (see docstring).
 
     Replicates TrustMark.decode()'s preprocessing exactly: centre-region
-    selection (get_the_image_for_processing), resize to model_resolution_dec
-    (245 for Q) BILINEAR, ToTensor *2-1.  Returns list of 100-float lists."""
+    selection (get_the_image_for_processing), resize to 256x256 BILINEAR
+    only if min dimension >256 (trustmark 0.7.0 decode()), ToTensor *2-1.
+    Returns list of 100-float lists."""
     import torch
     from PIL import Image
     from torchvision import transforms
     tensors = []
     for im in pil_images:
         region = tm.get_the_image_for_processing(im)
-        region = region.resize(
-            (tm.model_resolution_dec, tm.model_resolution_dec), Image.BILINEAR)
+        if min(region.size) > 256:
+            region = region.resize((256, 256), Image.BILINEAR)
         tensors.append(transforms.ToTensor()(region) * 2.0 - 1.0)
     batch = torch.stack(tensors).to(device)
     with torch.no_grad():
@@ -744,7 +745,7 @@ def score_raw(manifest, images, fc_path, out_dir, batch_size):
                    encoding_type=TrustMark.Encoding.BCH_5)
     if hasattr(tm, "device"):
         log(f"trustmark device={tm.device} "
-            f"model_resolution_dec={tm.model_resolution_dec}")
+            f"secret_len={tm.secret_len}")
 
     # --- Encode marked arms once per source (in memory) + PSNR diagnostics ---
     marked_cache = {}
