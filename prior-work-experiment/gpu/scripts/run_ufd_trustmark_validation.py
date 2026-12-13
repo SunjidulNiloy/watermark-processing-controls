@@ -870,8 +870,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--out", default="/workspace/prior-work-results/ufd-trustmark")
-    ap.add_argument("--n-real", type=int, default=2000)
-    ap.add_argument("--n-ai-per-gen", type=int, default=400)
+    ap.add_argument("--n-real", type=int, default=1500)  # validation split has 1,500 real
+    ap.add_argument("--n-ai-per-gen", type=int, default=300)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--bootstrap", type=int, default=1000)
     args = ap.parse_args()

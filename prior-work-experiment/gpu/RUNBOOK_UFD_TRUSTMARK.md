@@ -15,7 +15,7 @@ Licence: dataset card states no clear licence (queries to authors); COCO
 terms apply to real images. Research use, no image redistribution; confirm
 licence before releasing derived data. Preserve scores/manifest/hashes only.
 
-Sample: 2,000 real + 400 AI × 5 generators = 4,000 sources.
+Sample: 1,500 real (all validation real) + 300 AI × 5 generators = 3,000 sources.
 Splits: caption-group disjoint fit/tune/calibrate/test ≈ 30/20/20/30.
 Arms: real, ai_unmarked, ai_marked (TrustMark Q, BCH_5, payload `Q1WM2026`).
 Views: identity, jpeg50, crop80, lowres32. Any-view max = primary endpoint.
@@ -58,8 +58,8 @@ nohup python3 run_ufd_trustmark_validation.py \
   > /workspace/prior-work-results/ufd-trustmark/run.log 2>&1 &
 tail -f /workspace/prior-work-results/ufd-trustmark/run.log
 ```
-Expected: downloads 5–15 min; TrustMark encode 2,000 images; scoring
-24,000 source/arm/view rows ~20–50 min; evaluation/bootstrap ~2 min.
+Expected: downloads 5–15 min; TrustMark encode 1,500 images; scoring
+18,000 source/arm/view rows ~20–50 min; evaluation/bootstrap ~2 min.
 **Stop and report** if: any download exceeds its cap, scoring ETA >90 min,
 CUDA unavailable, quota shortfall, or TrustMark/UFD load errors. Rerunning
 the same command resumes from cached downloads/manifest/raw scores.
