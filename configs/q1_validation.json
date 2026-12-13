@@ -1,0 +1,8 @@
+{
+  "seed": 20261213,
+  "payload": "Q1WM2026",
+  "n_real": 1500,
+  "n_ai_per_gen": 300,
+  "batch_size": 64,
+  "bootstrap": 1000
+}

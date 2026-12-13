@@ -1,126 +1,94 @@
-# Anonymous research code snapshot
+# Reliability-gated watermark fusion — Q1 validation rebuild
 
-This package contains the implementation and selected aggregate evidence
-for the image-watermark conference manuscript. Hosting status is recorded
-separately from this immutable snapshot; the archive alone does not certify
-external publication.
+Strong-detector validation of reliability-gated watermark fusion and a
+learned rescue branch, rebuilt from scratch on a public cohort.
 
-The final Phase 6 snapshot retains Phases 3--5 as historical evidence,
-including adverse findings. Phase 6 completion does not require its primary
-hypothesis to succeed; the actual frozen success, failure or unresolved status
-must match the checked manuscript. Low-dimensional Phase 6 fusion coefficients,
-normalization statistics, selection records and cuts are aggregate JSON.
-The two study-owned linear passive heads are also released as checksum-checked
-decision parameters; pretrained networks and per-image features remain excluded.
+> **Fresh rebuild, not a replication.** The original experiment
+> images/scores were deleted (confirmed 13 Dec 2026; co-authors hold no
+> copy), so draft headline numbers are untraceable and must be replaced by
+> this frozen-lockbox run's results. The original psi-gamma gate closed
+> form is missing; **gate v2** (explicit closed form in
+> `src/aiwstudy/q1/models.py`) is a labelled replacement. No result in
+> this repository should be quoted until a run's `results.json` /
+> `SUMMARY.md` exists and is preserved with its hashes.
 
-## Contents and scope
+## Method in one paragraph
 
-- `src/aiwstudy/`: watermark, transforms, frozen probes, fusion, and decisions.
-- `scripts/`: collection, controlled evaluations, source bootstrap, and paper
-  analysis implementations. `native_baseline.py` evaluates the released
-  UniversalFakeDetect head on the same fresh sources at native resolution.
-  The Phase 3 drivers add matched unmarked AI edits, an additional real-image
-  collection, repeated source splits, and an enlarged watermark comparison.
-  Phase 4 adds equal-slot clean-repeat/JPEG-only controls, real-collection
-  transfer with independent calibration source halves, watermark false-positive
-  reporting, and a separately locked replication on unused native source items.
-  Phase 5 adds a balanced processing-matching factorial, source-disjoint fusion
-  fitting and calibration, a supervised SD-family-exclusion control, caption-
-  paired photographs/generation, and a watermark comparison at common nominal
-  calibration FPR and embedding PSNR. Use completion records for status; the
-  release manifest states which phase checks were required for this snapshot.
-  Phase 6 adds the paired bounded correction, source-disjoint photographic
-  calibration, registered query maxima, new generator families, native
-  detector comparison and separately calibrated secondary attack diagnostics.
-- `configs/`: portable relative input paths; edit these for locally acquired data.
-- `docs/`: protocol, data scope, reproduction sequence, and primary model sources.
-- `tests/`: first-party checks that construct synthetic fixtures at execution;
-  no image/data fixtures are exported.
-- `evidence/`: selected aggregate results and checkpoint/input fingerprints.
-- `requirements/`: separate recorded CPU-refit, figure and GPU environments.
-- `decision_parameters/passive_heads.json`: the two study-owned linear heads,
-  with original bytes/checksums and only coefficients, intercept and classes.
-  Run `python scripts/materialize_passive_heads.py --check-only` to inspect the
-  narrow schema, or omit that flag to restore their original local input files.
-- `release_manifest.json`: released-file checksums and packaging checks.
+A frozen UniversalFakeDetect probe (official `fc_weights.pth` on CLIP
+ViT-L/14 features) scores every image; TrustMark Q (BCH_5) embeds a fixed
+payload in the marked arm. Static fusion, a reliability gate (gate v2), a
+bounded learned rescue, tuned confidence union and complete-message union
+combine detector and decoder evidence. Matched edit views (identity,
+JPEG-50, centre-crop, low-resolution round trip) are applied identically
+to real, unmarked-AI and marked-AI arms. Fitting, tuning, calibration and
+lockbox testing use caption-group-disjoint splits; thresholds come only
+from calibration photographs.
 
-Dataset images, private acquisition manifests, pretrained network checkpoints,
-embeddings, downloaded third-party code, and private source metadata are absent.
-The explicitly validated small first-party linear heads and fusion coefficients
-are the only released learned decision parameters.
-If its mapping audit passes, `reproduction_index/` contains a separate public
-source index limited to public dataset/archive IDs, pseudonymous study IDs,
-numeric splits, retention flags, and image fingerprints. It contains no images,
-acquisition URLs, captions, prompts, or author metadata. The package does not by itself
-reproduce the paper's exact dataset or numbers. Licensed acquisition of the
-original releases using that public index or archived selections, followed by
-the recorded preprocessing and feature extraction, is additionally needed.
-No independent end-to-end reproduction of this portable snapshot is claimed.
-If the paired mapping audit passes, `reproduction_index/public_pair_index.csv`
-adds 200 COCO image/caption annotation IDs and deterministic generation seeds.
-It contains no caption or prompt text. These pairs are a different evaluation
-scope from the previous source inventory and do not enlarge an old test set.
-`reproduction_index/phase6/public_source_index.csv` adds its separately audited
-1,800-source public mapping. Its explicit license field may contain public
-Creative Commons/Flickr Commons license URLs; original image/profile URLs,
-pixels and author metadata are absent. License facts grant no new image rights.
-The anonymous manuscript template and bibliography are included. If a generated
-illustration is supplied, its provenance records that no dataset images were
-used; the explicit generated-asset inventory is in `release_manifest.json`.
-The optional ROC figure contains only saved aggregate score curves, not source
-images. Its figure-provenance file identifies the completed caption-paired
-identity test: 200 pairs, 400 unmarked sources, and locked joint-head scores.
+## Layout
 
-## Installation and an initial run
+```
+src/aiwstudy/q1/
+  config.py    pinned protocol, artefacts, quotas, tuning grids
+  data.py      cohort manifest, caption-group splits, image loading
+  edits.py     matched edit views
+  scoring.py   UFD logit + TrustMark decode (GPU, cached/resumable)
+  models.py    gate v2, rescue, baselines, logistic fitter
+  metrics.py   AUC, TPR@FPR, thresholds, Wilson CI, paired bootstrap
+  evaluate.py  fit/tune/calibrate/lockbox evaluation + summary
+  cli.py       aiw-q1 run | evaluate | self-test
+scripts/run_q1_validation.py          entry point without installation
+configs/q1_validation.json            default run configuration
+requirements/q1-gpu.txt, q1-dev.txt  pinned environments
+tests/test_q1_*.py                   synthetic tests (no downloads)
+docs/results-schema.md               output file schemas
+docs/licence-provenance.md           licences, pins, deleted-data note
+prior-work-experiment/               audits, analogues, runbooks (history)
+```
 
-Use Python 3.12. Install an appropriate PyTorch/torchvision pair for the machine
-and the relevant recorded environment. The CPU refit and GPU experiments used
-different NumPy/scikit-learn runtimes and should be kept in separate environments.
-Then install this package with `pip install --no-deps -e .`.
+Historical phases of the earlier study remain under `docs/`, `evidence/`
+and `scripts/` of the original snapshot; they are separate protocols and
+their numbers must never be pooled with this rebuild.
 
-Place legally acquired native inputs under `data/raw/real_coco/` and
-`data/raw/synthetic_native/`, and review `configs/study.yaml`. A new local run is:
+## Reproduce
 
-    aiw scan --config configs/study.yaml
-    aiw split --config configs/study.yaml
-    aiw preprocess --config configs/study.yaml
-    aiw derive --config configs/study.yaml
-    aiw train --config configs/study.yaml --variant full
-    aiw evaluate --config configs/study.yaml --variant full
+CPU checks (no downloads, no torch):
 
-This is a new run conditional on the acquired inputs, not a promise of exact
-reproduction. For saved-cache corrections and separately frozen evaluations,
-follow `docs/reproducibility.md` and `docs/extension_run.md` with their required
-artifacts supplied. The additional controls and their different test scopes
-are recorded in `docs/phase3_controls.md` and `docs/phase3_watermarks.md`.
-The additional controlled diagnostics and their calibration limitations are
-recorded in `docs/size_controlled_ablation.md`, `docs/domain_generalization.md`,
-`docs/watermark_comparison.md`, and `docs/fresh_replication.md`.
-The Phase 5 stage ordering and completion gates are in
-`docs/reproducibility.md`, with method details in `docs/phase5_calibration.md`,
-`docs/phase5_fair_watermarks.md`, and `docs/paired_content_control.md`.
-`docs/release_export.md` distinguishes the original archive from portable
-copies and explains the public field allowlists and publication status.
-Official checkpoints are obtained through the documented
-primary sources and checked against archived fingerprints.
-`docs/phase6_reproducibility.md` records Phase 6 ordering, public source
-reacquisition, frozen receipts, statistical limits and release omissions.
+```bash
+PYTHONPATH=src python3 scripts/run_q1_validation.py self-test
+python3 -m pytest tests/test_q1_*.py   # or: pip install -e ".[dev]"
+```
 
-## Anonymization and verification
+GPU run (RunPod A40 or equivalent; ~1.6 GB downloads, <2 GPU-hours):
 
-Machine-specific author paths were replaced in copied files, and the copied
-configuration now uses `data/raw/`. Original project files were preserved.
-Archived original script/config hashes describe the research run before these
-portable edits; `release_manifest.json` hashes the actual released snapshot.
-Every included Python file was parsed for syntax. The ZIP member inventory and
-all file hashes were checked. No model, data, installation, or reproduction run
-was executed as a packaging test.
+```bash
+python3 -m pip install -r requirements/q1-gpu.txt   # torch from pod image
+PYTHONPATH=src python3 scripts/run_q1_validation.py run \
+  --config configs/q1_validation.json \
+  --out /workspace/prior-work-results/ufd-trustmark
+```
 
-## Publication and rights
+Downloads are size-capped and SHA-256 hashed; raw scoring is cached in
+`scores_raw.csv` and resumes row-wise. Re-evaluate from cached scores on
+CPU without re-scoring:
 
-Before a public release, the authors must review code rights, choose a license,
-and resolve redistribution permissions for source data. No license is assigned
-by this snapshot. Third-party source/data/model licenses continue to apply.
-Do not add identifying source metadata to an anonymous review repository.
-Publication, an anonymous hosted URL, and a complete licensed benchmark release
-remain separate author actions.
+```bash
+PYTHONPATH=src python3 scripts/run_q1_validation.py evaluate \
+  --raw /workspace/prior-work-results/ufd-trustmark/scores_raw.csv \
+  --manifest /workspace/prior-work-results/ufd-trustmark/manifest.csv \
+  --out /workspace/prior-work-results/ufd-trustmark
+```
+
+Export the output folder (manifest, scores, results, summary, run record,
+hashes) before stopping the pod. Never export dataset images or weights.
+See `docs/results-schema.md` for file formats and
+`docs/licence-provenance.md` before any public release.
+
+## Protocol guarantees
+
+- Caption-aligned real/AI images never cross splits.
+- Gate/bound tuning uses the tune split only; thresholds use calibration
+  photographs only; the test split is a lockbox scored once.
+- Primary endpoint: any-view source-level score at matched calibrated
+  false-positive rates, with Wilson CIs and paired source bootstrap.
+- Every artefact is pinned by revision/commit and hashed at download;
+  the full config is copied into `run_record.json`.

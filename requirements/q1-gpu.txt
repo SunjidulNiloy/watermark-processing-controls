@@ -1,0 +1,9 @@
+# Q1 validation rebuild — GPU pod environment (Python 3.12).
+# torch/torchvision come from the RunPod PyTorch image (torch 2.8.0+cu129
+# observed 13 Dec 2026); do NOT reinstall torch from PyPI on the pod.
+# pyarrow is pinned: newer releases require NumPy>=2, pod image has 1.26.4.
+pyarrow==16.1.0
+Pillow==10.4.0
+open_clip_torch==2.26.1
+trustmark==0.7.0
+numpy==1.26.4

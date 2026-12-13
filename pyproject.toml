@@ -4,32 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aiwstudy"
-version = "0.1.0"
-description = "Matched image-edit evaluation of fixed-payload watermarks and frozen AI-origin probes"
+version = "1.0.0"
+description = "Reliability-gated watermark fusion validation: UniversalFakeDetect + TrustMark + gate v2/rescue (fresh rebuild)"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-  "numpy>=1.26",
-  "pandas>=2.2",
-  "PyYAML>=6.0",
-  "opencv-python>=4.9",
-  "PyWavelets>=1.6",
-  "scikit-learn>=1.4",
-  "scipy>=1.12",
-  "torch>=2.2",
-  "torchvision>=0.17",
-  "tqdm>=4.66",
-  "pillow>=10.0",
-]
+# Core package (aiwstudy.q1 config/metrics/models/evaluate) is pure python.
+# Heavy dependencies are optional extras so tests run anywhere.
+dependencies = []
 
 [project.optional-dependencies]
-quality = ["lpips>=0.1.4", "scikit-image>=0.22"]
-clip = ["open-clip-torch>=2.24"]
-datasets = ["huggingface_hub>=0.23"]
-dev = ["pytest>=8.0", "ruff>=0.4"]
+gpu = [
+  "pyarrow==16.1.0",
+  "Pillow==10.4.0",
+  "open_clip_torch==2.26.1",
+  "trustmark==0.7.0",
+  "numpy==1.26.4",
+  # torch/torchvision: supplied by the GPU pod image; see requirements/q1-gpu.txt
+]
+dev = ["pytest==8.3.4"]
 
 [project.scripts]
-aiw = "aiwstudy.cli:main"
+aiw-q1 = "aiwstudy.q1.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

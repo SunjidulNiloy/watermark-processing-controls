@@ -1,0 +1,3 @@
+# CPU-only development/tests: the q1 package core (config, metrics, models,
+# evaluate) is pure python; tests need no downloads and no torch.
+pytest==8.3.4
