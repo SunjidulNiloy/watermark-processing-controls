@@ -1,0 +1,144 @@
+nohup: ignoring input
+
+LICENCE / PROVENANCE NOTES (read before running):
+- Defactify/MS-COCOAI TEST split: dataset card states no clear licence;
+  licence queries directed to the authors. Real images are MS-COCO (own
+  terms). Research use only here; do NOT redistribute downloaded images.
+- UniversalFakeDetect: official repo (MIT); fc_weights.pth pinned by commit.
+- CLIP ViT-L/14 backbone: OpenAI weights via open_clip, -quickgelu config.
+- TrustMark Q BCH_5: MIT (Adobe/CAI); model files fetched by the package.
+  Soft bit logits via tm.decoder.decoder (pre-BCH), expected codeword via
+  tm.ecc.encode_text; validated against public tm.decode() before scoring.
+
+[14:48:16] pre-registration written -> /workspace/prior-work-results/q1-run2/PREREGISTRATION.md
+[14:48:16] Runtime estimate: downloads <= 4 shards x 720MB cap + CLIP ~0.89GB if uncached; 104,000 scored rows batched on A40; target <90 min total. STOP and report if a download exceeds its cap or scoring ETA stays >75 min.
+[14:48:16] HF API: 8 test shards at pinned revision; using first 4: ['data/test-00000-of-00008.parquet', 'data/test-00001-of-00008.parquet', 'data/test-00002-of-00008.parquet', 'data/test-00003-of-00008.parquet']
+[14:48:19] cached: test-00000-of-00008.parquet (318,333,820 bytes) sha256=f4fe57e74c65427c283b3b38eccf58af4ef4cf286f63e0d11dc27f4e181e22fd
+[14:48:22] cached: test-00001-of-00008.parquet (462,192,453 bytes) sha256=f4c1251e38016d94113f6af0c9511c59c713523e322f36b3b45951f29e18e15f
+[14:48:28] cached: test-00002-of-00008.parquet (670,927,639 bytes) sha256=5d7012833cee948273bfd5c44c2a9870c672c826e1332f40b596137696bd26b2
+[14:48:32] cached: test-00003-of-00008.parquet (477,096,313 bytes) sha256=856ceb7376e7991b2b1cc9bdc0969d362278f3f3a9f24fc47e0677f0391a3ff6
+[14:48:32] cached: fc_weights.pth (4,083 bytes) sha256=477100745713bcc957beb2b40859536859b6483fd6301b3b9293151b194c7847
+[14:48:32] cached manifest: 4000 sources
+[14:48:39] decoded shard 0: 1016 images
+[14:48:44] decoded shard 1: 999 images
+[14:48:49] decoded shard 2: 985 images
+[14:48:54] decoded shard 3: 1000 images
+[14:48:54] raw scoring 104000 source/arm/view rows
+[14:48:56] GPU: NVIDIA A40 torch=2.8.0+cu129
+[14:49:00] trustmark device=cuda secret_len=100
+[14:49:36] trustmark encode 1000/4000 (36s)
+[14:50:16] trustmark encode 2000/4000 (75s)
+[14:50:51] trustmark encode 3000/4000 (111s)
+[14:51:28] trustmark encode 4000/4000 (147s)
+[14:51:28] watermark PSNR (sampled): {'ai_marked': {'mean_psnr_db': 44.67544269896247, 'n_sampled': 200}, 'real_attacker_marked': {'mean_psnr_db': 44.792140073344406, 'n_sampled': 200}}
+[14:51:28] soft-validation: public=('Q1WM2027',True,1) soft=('Q1WM2027',1,1) a_soft=0.9959
+[14:51:28] soft-validation: public=('Q1WM2027',True,1) soft=('Q1WM2027',1,1) a_soft=0.9998
+[14:51:28] soft-validation: public=('Q1WM2027',True,1) soft=('Q1WM2027',1,1) a_soft=0.9990
+[14:51:28] soft-validation: public=('Q1WM2027',True,1) soft=('Q1WM2027',1,1) a_soft=0.9991
+[14:51:28] soft extraction validated on 4 marked identity samples
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[14:52:18] UFD probe loaded: official fc_weights on ViT-L-14-quickgelu features (unnormalised encode_image, official validate.py path)
+[14:52:57] scored 1280/104000 rows (33.2 rows/s, eta 3092s)
+[14:53:32] scored 2560/104000 rows (35.2 rows/s, eta 2880s)
+[14:54:05] scored 3840/104000 rows (36.2 rows/s, eta 2769s)
+[14:54:39] scored 5120/104000 rows (36.5 rows/s, eta 2708s)
+[14:55:13] scored 6400/104000 rows (36.8 rows/s, eta 2649s)
+[14:55:46] scored 7680/104000 rows (37.1 rows/s, eta 2600s)
+[14:56:20] scored 8960/104000 rows (37.2 rows/s, eta 2554s)
+[14:56:54] scored 10240/104000 rows (37.2 rows/s, eta 2522s)
+[14:57:32] scored 11520/104000 rows (36.7 rows/s, eta 2517s)
+[14:58:07] scored 12800/104000 rows (36.8 rows/s, eta 2479s)
+[14:58:40] scored 14080/104000 rows (36.9 rows/s, eta 2436s)
+[14:59:13] scored 15360/104000 rows (37.1 rows/s, eta 2392s)
+[14:59:49] scored 16640/104000 rows (37.0 rows/s, eta 2363s)
+[15:00:25] scored 17920/104000 rows (36.9 rows/s, eta 2335s)
+[15:00:59] scored 19200/104000 rows (36.9 rows/s, eta 2296s)
+[15:01:32] scored 20480/104000 rows (37.0 rows/s, eta 2256s)
+[15:02:05] scored 21760/104000 rows (37.1 rows/s, eta 2217s)
+[15:02:39] scored 23040/104000 rows (37.2 rows/s, eta 2177s)
+[15:03:12] scored 24320/104000 rows (37.2 rows/s, eta 2140s)
+[15:03:46] scored 25600/104000 rows (37.3 rows/s, eta 2103s)
+[15:04:19] scored 26880/104000 rows (37.3 rows/s, eta 2066s)
+[15:04:52] scored 28160/104000 rows (37.4 rows/s, eta 2029s)
+[15:05:26] scored 29440/104000 rows (37.4 rows/s, eta 1993s)
+[15:06:03] scored 30720/104000 rows (37.3 rows/s, eta 1966s)
+[15:06:40] scored 32000/104000 rows (37.2 rows/s, eta 1938s)
+[15:07:19] scored 33280/104000 rows (37.0 rows/s, eta 1912s)
+[15:07:58] scored 34560/104000 rows (36.8 rows/s, eta 1886s)
+[15:08:34] scored 35840/104000 rows (36.8 rows/s, eta 1854s)
+[15:09:09] scored 37120/104000 rows (36.7 rows/s, eta 1820s)
+[15:09:46] scored 38400/104000 rows (36.7 rows/s, eta 1789s)
+[15:10:25] scored 39680/104000 rows (36.5 rows/s, eta 1761s)
+[15:10:59] scored 40960/104000 rows (36.6 rows/s, eta 1724s)
+[15:11:39] scored 42240/104000 rows (36.4 rows/s, eta 1696s)
+[15:12:13] scored 43520/104000 rows (36.4 rows/s, eta 1660s)
+[15:12:47] scored 44800/104000 rows (36.5 rows/s, eta 1623s)
+[15:13:25] scored 46080/104000 rows (36.4 rows/s, eta 1591s)
+[15:14:01] scored 47360/104000 rows (36.4 rows/s, eta 1557s)
+[15:14:35] scored 48640/104000 rows (36.4 rows/s, eta 1521s)
+[15:15:10] scored 49920/104000 rows (36.4 rows/s, eta 1485s)
+[15:15:48] scored 51200/104000 rows (36.3 rows/s, eta 1453s)
+[15:16:21] scored 52480/104000 rows (36.4 rows/s, eta 1416s)
+[15:16:55] scored 53760/104000 rows (36.4 rows/s, eta 1379s)
+[15:17:33] scored 55040/104000 rows (36.4 rows/s, eta 1347s)
+[15:18:08] scored 56320/104000 rows (36.4 rows/s, eta 1311s)
+[15:18:44] scored 57600/104000 rows (36.3 rows/s, eta 1277s)
+[15:19:23] scored 58880/104000 rows (36.3 rows/s, eta 1244s)
+[15:19:59] scored 60160/104000 rows (36.2 rows/s, eta 1210s)
+[15:20:35] scored 61440/104000 rows (36.2 rows/s, eta 1175s)
+[15:21:09] scored 62720/104000 rows (36.3 rows/s, eta 1139s)
+[15:21:43] scored 64000/104000 rows (36.3 rows/s, eta 1103s)
+[15:22:17] scored 65280/104000 rows (36.3 rows/s, eta 1066s)
+[15:22:51] scored 66560/104000 rows (36.3 rows/s, eta 1030s)
+[15:23:24] scored 67840/104000 rows (36.4 rows/s, eta 994s)
+[15:23:58] scored 69120/104000 rows (36.4 rows/s, eta 959s)
+[15:24:32] scored 70400/104000 rows (36.4 rows/s, eta 923s)
+[15:25:05] scored 71680/104000 rows (36.5 rows/s, eta 887s)
+[15:25:39] scored 72960/104000 rows (36.5 rows/s, eta 851s)
+[15:26:12] scored 74240/104000 rows (36.5 rows/s, eta 815s)
+[15:26:46] scored 75520/104000 rows (36.5 rows/s, eta 780s)
+[15:27:20] scored 76800/104000 rows (36.5 rows/s, eta 744s)
+[15:27:55] scored 78080/104000 rows (36.6 rows/s, eta 709s)
+[15:28:29] scored 79360/104000 rows (36.6 rows/s, eta 674s)
+[15:29:05] scored 80640/104000 rows (36.5 rows/s, eta 639s)
+[15:29:40] scored 81920/104000 rows (36.6 rows/s, eta 604s)
+[15:30:17] scored 83200/104000 rows (36.5 rows/s, eta 570s)
+[15:30:59] scored 84480/104000 rows (36.4 rows/s, eta 536s)
+[15:31:48] scored 85760/104000 rows (36.2 rows/s, eta 504s)
+[15:32:30] scored 87040/104000 rows (36.1 rows/s, eta 470s)
+[15:33:08] scored 88320/104000 rows (36.1 rows/s, eta 435s)
+[15:33:48] scored 89600/104000 rows (36.0 rows/s, eta 400s)
+[15:34:29] scored 90880/104000 rows (35.9 rows/s, eta 365s)
+[15:35:09] scored 92160/104000 rows (35.9 rows/s, eta 330s)
+[15:35:51] scored 93440/104000 rows (35.8 rows/s, eta 295s)
+[15:36:28] scored 94720/104000 rows (35.7 rows/s, eta 260s)
+[15:37:07] scored 96000/104000 rows (35.7 rows/s, eta 224s)
+[15:37:51] scored 97280/104000 rows (35.6 rows/s, eta 189s)
+[15:38:31] scored 98560/104000 rows (35.6 rows/s, eta 153s)
+[15:39:09] scored 99840/104000 rows (35.5 rows/s, eta 117s)
+[15:39:45] scored 101120/104000 rows (35.5 rows/s, eta 81s)
+[15:40:25] scored 102400/104000 rows (35.5 rows/s, eta 45s)
+[15:41:02] scored 103680/104000 rows (35.5 rows/s, eta 9s)
+[15:41:10] scored 104000/104000 rows (35.5 rows/s, eta 0s)
+[15:41:10] raw scores complete -> /workspace/prior-work-results/q1-run2/scores_raw.csv
+[15:41:11] raw rows total=104000 fit=26390 tune=15782 calibrate=26936 test=34892
+[15:41:12] per-view Platt fit: {'identity': (0.107, 0.384), 'jpeg70': (0.085, 0.053), 'jpeg50': (0.059, -0.082), 'jpeg30': (0.093, 0.071), 'jpeg10': (-0.036, -0.447), 'resize50': (0.039, -0.165), 'resize25': (-0.072, -0.731), 'crop70': (0.041, -0.128), 'crop50': (0.004, -0.362), 'blur2': (-0.001, -0.388), 'noise15': (0.043, -0.244), 'rotate10': (0.104, -0.034), 'lowres32': (-0.174, -0.787)}
+[15:41:58] static coef w=[0.23114662623317872, 2.5514843520186483] b=1.1229 epochs=800; rescue p0(fit real)=0.4653
+[15:41:59] tuned gate_prob delta=0.0 gamma=0.5 tune primary TPR@5%=0.6983
+[15:42:00] tuned confidence_union B=2.0 tune primary TPR@5%=0.6990
+[15:42:00] tuned rescue_centered B=32.0 tune primary TPR@5%=0.7110
+[15:42:00] tune ufd_only: mean primary TPR@5%=0.0837
+[15:42:01] tune static_fusion: mean primary TPR@5%=0.6955
+[15:42:01] tune confidence_union: mean primary TPR@5%=0.6990
+[15:42:01] tune complete_union: mean primary TPR@5%=0.5281
+[15:42:01] tune present_union: mean primary TPR@5%=0.5155
+[15:42:01] tune gate_prob: mean primary TPR@5%=0.6983
+[15:42:01] tune rescue_centered: mean primary TPR@5%=0.7110
+[15:42:02] sanity gate PASS: identity UFD tune AUC >= 0.55 -- AUC=0.5917 (run1 identity test AUC was 0.597 with the QuickGELU bug; a collapse here means detector pipeline broken)
+[15:42:02] sanity gate PASS: gate_prob tune primary TPR not collapsed (>= 0.445) -- gate_prob=0.6983 static=0.6955 (run1 collapse: 0.1503 vs ~1.0)
+[15:42:02] sanity gate PASS: rescue_centered tune primary TPR not collapsed (>= 0.445) -- rescue_centered=0.7110 static=0.6955 (run1 collapse: 0.1503 vs ~1.0)
+[15:42:02] sanity gate FAIL: gate_prob cal threshold <= marked tune median (primary views) -- violating views: ['crop50', 'rotate10'] (run1 scale-mismatch signature)
+[15:42:02] sanity gate FAIL: rescue_centered cal threshold <= marked tune median (primary views) -- violating views: ['crop50', 'rotate10'] (run1 scale-mismatch signature)
+[15:42:02] sanity gate PASS: soft signal separates marked vs real (identity, tune) -- mean a_soft marked=0.9985 real=0.5011
+[15:42:02] sanity gate PASS: marked identity exact recovery > 0.90 (tune) -- exact rate=1.0000
+FATAL: 2 sanity gate(s) FAILED: ['gate_prob cal threshold <= marked tune median (primary views)', 'rescue_centered cal threshold <= marked tune median (primary views)']. Test split NOT evaluated. Inspect scores_raw.csv / log; rerun with --override-sanity only for diagnosis (recorded in outputs).
