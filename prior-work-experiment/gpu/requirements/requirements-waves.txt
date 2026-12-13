@@ -1,0 +1,7 @@
+# waves official pins (audit S7); install in .venv-waves from official requirements_all.txt after review
+torch==2.1.0
+diffusers==0.23.1
+numpy
+Pillow
+tqdm
+# xformers: cu118 build per official file

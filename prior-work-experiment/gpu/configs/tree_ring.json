@@ -1,0 +1,25 @@
+{
+  "seed": 20261213,
+  "device": "cuda",
+  "pinned_commit_sha": null,
+  "command_template": null,
+  "expected_output_columns": [
+    "source_id",
+    "split",
+    "arm",
+    "label",
+    "view",
+    "method",
+    "score",
+    "n_images"
+  ],
+  "method": "tree_ring",
+  "official_repo": "https://github.com/YuxinWenRick/tree-ring-watermark",
+  "weights_sha256": null,
+  "command_template_generate": null,
+  "command_template_detect": null,
+  "licence_note": "MIT code; diffusion checkpoint under its own terms (SD possibly gated)",
+  "venv": ".venv-treering",
+  "score_definition": null,
+  "notes": "torch1.13/transformers4.23.1/diffusers0.11.1, Python 3.10/3.11. --weights = diffusion checkpoint; pilot-time DDIM inversion before scaling."
+}

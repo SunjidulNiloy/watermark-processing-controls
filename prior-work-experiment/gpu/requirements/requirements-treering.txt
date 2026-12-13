@@ -1,0 +1,7 @@
+# treering official pins (audit S4); install in .venv-treering, Python 3.10/3.11
+torch==1.13.0
+transformers==4.23.1
+diffusers==0.11.1
+numpy
+Pillow
+tqdm

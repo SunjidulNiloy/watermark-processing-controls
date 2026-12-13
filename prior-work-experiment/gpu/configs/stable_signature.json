@@ -1,0 +1,23 @@
+{
+  "seed": 20261213,
+  "device": "cuda",
+  "pinned_commit_sha": null,
+  "command_template": null,
+  "expected_output_columns": [
+    "source_id",
+    "split",
+    "arm",
+    "label",
+    "view",
+    "method",
+    "score",
+    "n_images"
+  ],
+  "method": "stable_signature_extractor",
+  "official_repo": "https://github.com/facebookresearch/stable_signature",
+  "weights_sha256": null,
+  "licence_note": "CC-BY-NC (majority); extractor-only scope, generation needs separate SD licence approval",
+  "venv": ".venv-ss",
+  "score_definition": null,
+  "notes": "dec_48b.pth or dec_48b_whit.torchscript.pt; record exact score definition (bit agreement / -log10 p)."
+}

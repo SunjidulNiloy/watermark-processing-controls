@@ -1,0 +1,31 @@
+{
+  "seed": 20261213,
+  "device": "cuda",
+  "pinned_commit_sha": null,
+  "command_template": null,
+  "expected_output_columns": [
+    "source_id",
+    "split",
+    "arm",
+    "label",
+    "view",
+    "method",
+    "score",
+    "n_images"
+  ],
+  "method": "waves",
+  "official_repo": "https://github.com/umd-huang-lab/WAVES",
+  "command_template_distortions": null,
+  "command_template_regeneration": null,
+  "command_template_adversarial": null,
+  "model_sha256": null,
+  "licence_note": "README says MIT, no licence file; vendored code keeps own terms",
+  "venv": ".venv-waves",
+  "env_vars_to_record": [
+    "DATA_DIR",
+    "MODEL_DIR",
+    "TORCH_HOME",
+    "HF_HOME"
+  ],
+  "notes": "torch2.1.0+cu118/diffusers0.23.1. Output = attacked manifest; then re-score per detector."
+}

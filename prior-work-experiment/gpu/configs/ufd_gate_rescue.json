@@ -1,0 +1,13 @@
+{
+  "method": "ufd_gate_rescue",
+  "seed": 20261213,
+  "gate_reliability_threshold": null,
+  "fitted_on_split": null,
+  "project_code_sha": null,
+  "semantics_confirmed_against_project_code": false,
+  "ufd_official_repo": null,
+  "ufd_pinned_commit_sha": null,
+  "ufd_weights_sha256": null,
+  "venv": ".venv-ufd",
+  "notes": "Fill UFD repo/commit/weights from official source after review; gate/rescue params fitted on fit/tune only; confirm combine() semantics vs project code before any run."
+}

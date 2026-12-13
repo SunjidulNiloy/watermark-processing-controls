@@ -1,0 +1,22 @@
+{
+  "seed": 20261213,
+  "device": "cuda",
+  "pinned_commit_sha": null,
+  "command_template": null,
+  "expected_output_columns": [
+    "source_id",
+    "split",
+    "arm",
+    "label",
+    "view",
+    "method",
+    "score",
+    "n_images"
+  ],
+  "method": "b_free",
+  "official_repo": "https://github.com/grip-unina/B-Free",
+  "weights_sha256": null,
+  "licence_note": "GRIP-UNINA informational/nonprofit only; no redistribution; do not download 360k training set",
+  "venv": ".venv-bfree",
+  "notes": "BFREE_dino2reg4, 504x504 five-crop. Fill command_template from pinned README; verify weights URL+hash there, not from third-party citations."
+}

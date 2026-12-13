@@ -1,0 +1,14 @@
+# Pointer only — do NOT install this file as one shared env.
+# Per-method venvs live in requirements/ (see requirements/README-venvs.md):
+#   .venv-ufd, .venv-bfree (modern torch), .venv-ss (extractor only),
+#   .venv-treering (torch1.13/diffusers0.11.1), .venv-waves (torch2.1+cu118)
+# Common analysis deps (matched-FPR scripts are pure stdlib and need none):
+numpy
+pandas
+scipy
+scikit-learn
+opencv-python-headless
+PyWavelets
+Pillow
+pyarrow
+tqdm

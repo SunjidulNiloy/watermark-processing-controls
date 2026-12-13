@@ -1,0 +1,9 @@
+# ufd: modern env; pin torch to pod CUDA image, then add official repo requirements after review
+numpy
+pandas
+Pillow
+scipy
+scikit-learn
+tqdm
+# torch
+# torchvision

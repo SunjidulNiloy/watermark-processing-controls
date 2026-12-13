@@ -1,0 +1,21 @@
+seed: 20261213
+device: cuda
+pod: runpod_a40_48gb   # 1x A40, >=16 vCPU, >=32GB RAM, >=150GB volume (see README)
+cohort: common_lockbox_v1
+splits: [fit, tune, calibrate, lockbox]
+fpr_targets: [0.05, 0.01]   # 0.001 only with ~50k real calibration sources
+bootstrap: {resamples: 2000, cluster: source_id, paired: true}
+arms: [real, ai_unmarked, ai_marked, real_opposite_message, real_attacker_marked]
+views: [any, identity, jpeg50, crop, lowres32]   # any = any-view max, primary endpoint
+methods:
+  ours: [ufd_only, gate, rescue]                  # scripts/run_ufd_gate_rescue.py
+  prior: [b_free]                                 # scripts/run_bfree_official.py
+  watermarks: [stable_signature_extractor, tree_ring]
+  attacks: [waves_distortions, waves_regeneration, waves_adversarial]
+method_configs: [ufd_gate_rescue.json, bfree.json, stable_signature.json, tree_ring.json, waves.json]
+outputs: [per_source_scores.csv, summary.json, environment.json, pip-freeze-*.txt, hashes]
+safety:
+  renting_or_accounts_from_scripts: never
+  downloads: explicit_flag_plus_sha256_plus_size_cap   # scripts/fetch_artifacts.py
+  third_party_code: approval_flag_plus_pinned_commit_plus_clean_tree
+  overwrite_existing_outputs: never
